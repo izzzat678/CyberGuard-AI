@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard AI – Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: #020617;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+    p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      display: none;
+      font-size: 14px;
+    }
+    .warn { color: #facc15; }
+    .danger { color: #f87171; }
+    .safe { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CyberGuard AI</h1>
+    <p>Website security scan demo</p>
+
+    <input type="text" id="url" placeholder="Enter website URL" />
+    <button onclick="scan()">Scan</button>
+
+    <div class="result" id="result">
+      <p class="danger">⚠️ Potential XSS vulnerability detected</p>
+      <p class="warn">⚠️ Weak security headers</p>
+      <p class="safe">✅ HTTPS enabled</p>
+      <p><b>Security score:</b> 62 / 100</p>
+    </div>
+  </div>
+
+  <script>
+    function scan() {
+      const url = document.getElementById('url').value;
+      if (!url) {
+        alert('Please enter a website URL');
+        return;
+      }
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
